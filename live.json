@@ -1,23 +1,49 @@
 {
   "sourceUrl": "https://www.onebiji.com/hykb_tools/comm/lkwgmerchant/preview.php?id=1&immgj=0",
-  "fetchedAt": "2026-11-30T21:10:59.909Z",
+  "fetchedAt": "2026-12-02T05:30:59.945Z",
   "timezone": "Asia/Shanghai",
-  "status": "closed",
-  "round": null,
-  "startedAtBeijing": null,
-  "nextRefreshBeijing": "2026-12-01 08:00:00",
-  "nextActiveBeijing": "2026-12-01 08:00:00",
-  "durationHours": 0,
+  "status": "open",
+  "round": 2,
+  "startedAtBeijing": "2026-12-02 12:00:00",
+  "nextRefreshBeijing": "2026-12-02 16:00:00",
+  "nextActiveBeijing": "2026-12-02 16:00:00",
+  "durationHours": 4,
   "merchantPosition": "",
-  "items": [],
+  "items": [
+    {
+      "name": "机械粉尘",
+      "price": "500",
+      "priceRaw": "500",
+      "limit": "100",
+      "image": "https://patchwiki.biligame.com/images/rocom/thumb/1/1c/lcsenwszmlkz002ai6du9f32tbfpi19.png/100px-100138.png",
+      "category": "炼金材料",
+      "description": "常见的炼金材料，蕴含少量机械系魔法，是合成技能石的主要触媒。",
+      "rounds": [
+        2
+      ]
+    }
+  ],
   "rounds": {
     "1": [],
-    "2": [],
+    "2": [
+      {
+        "name": "机械粉尘",
+        "price": "500",
+        "priceRaw": "500",
+        "limit": "100",
+        "image": "https://patchwiki.biligame.com/images/rocom/thumb/1/1c/lcsenwszmlkz002ai6du9f32tbfpi19.png/100px-100138.png",
+        "category": "炼金材料",
+        "description": "常见的炼金材料，蕴含少量机械系魔法，是合成技能石的主要触媒。",
+        "rounds": [
+          2
+        ]
+      }
+    ],
     "3": [],
     "4": []
   },
   "stale": false,
-  "expectedRound": 0,
+  "expectedRound": 2,
   "lastFetchError": "",
   "live": true
 }
