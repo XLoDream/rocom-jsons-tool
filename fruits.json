@@ -240,6 +240,10 @@
     "image_url": "https://patchwiki.biligame.com/images/rocom/thumb/e/ed/d3v6wvxz3z2hpz0ebsv6ennju8bxpqm.png/100px-Gs_langzhu.png"
   },
   {
+    "name": "小光果实",
+    "image_url": ""
+  },
+  {
     "name": "拉特果实",
     "image_url": "https://patchwiki.biligame.com/images/rocom/thumb/1/19/hn4yei5669riyqmnup3esottw37n89p.png/100px-Gs_kula.png"
   },
@@ -290,6 +294,14 @@
   {
     "name": "菊花梨果实",
     "image_url": "https://patchwiki.biligame.com/images/rocom/thumb/6/6e/a57e463ai3qmv0wixzajxjwki56evn3.png/100px-Gs_juhuali.png"
+  },
+  {
+    "name": "加灵果实",
+    "image_url": ""
+  },
+  {
+    "name": "牵线木偶果实",
+    "image_url": ""
   },
   {
     "name": "小怂猫果实",
@@ -500,6 +512,10 @@
     "image_url": "https://patchwiki.biligame.com/images/rocom/thumb/e/eb/7p8aanb53u9fy9jjlslcxstw39m7ft0.png/100px-Gs_qiqi.png"
   },
   {
+    "name": "栗鼠果实",
+    "image_url": ""
+  },
+  {
     "name": "小黑猫果实",
     "image_url": "https://patchwiki.biligame.com/images/rocom/thumb/e/e4/0nyi3ff2hm2bhgvqsoh8gupxqsgcqde.png/100px-Gs_xiaoheimao.png"
   },
@@ -546,6 +562,18 @@
   {
     "name": "十字蝌蚪果实",
     "image_url": "https://patchwiki.biligame.com/images/rocom/thumb/e/ec/qd3s5v6cof61o01he9xy4ozh0l5m3a1.png/100px-Img_linshi.png"
+  },
+  {
+    "name": "小雪人果实",
+    "image_url": ""
+  },
+  {
+    "name": "小丑豆豆果实",
+    "image_url": ""
+  },
+  {
+    "name": "爆焰仔果实",
+    "image_url": ""
   },
   {
     "name": "墨鱿士果实",

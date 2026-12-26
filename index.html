@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>洛克王国：世界 数据站</title>
+  <meta name="description" content="洛克王国：世界 精灵图鉴、精灵果实、远行商人数据查询">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">RK</div>
+        <div class="brand-text">
+          <h1>洛克王国：世界 数据站</h1>
+          <p class="subtitle" id="dataUpdated">数据加载中...</p>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="数据分类">
+        <button type="button" class="tab active" data-tab="pokemon">精灵图鉴 <span class="badge" id="pokemonCount">-</span></button>
+        <button type="button" class="tab" data-tab="fruits">精灵果实 <span class="badge" id="fruitsCount">-</span></button>
+        <button type="button" class="tab" data-tab="merchant">远行商人 <span class="badge" id="merchantBadge">-</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="globalError" class="error-banner" hidden></div>
+
+    <section class="panel active" id="panel-pokemon" data-panel="pokemon">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <input type="search" id="pokemonSearch" class="search-input" placeholder="搜索名称、编号或形象 ID" autocomplete="off">
+        </div>
+        <div class="filter-row">
+          <div class="chips" id="rankFilters" role="group" aria-label="按阶数筛选">
+            <button type="button" class="chip active" data-rank="all">全部阶数</button>
+            <button type="button" class="chip" data-rank="1">1 阶</button>
+            <button type="button" class="chip" data-rank="2">2 阶</button>
+            <button type="button" class="chip" data-rank="3">3 阶</button>
+            <button type="button" class="chip" data-rank="4">4 阶</button>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="shinyOnly">
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span>仅看异色</span>
+          </label>
+        </div>
+      </div>
+      <p class="result-info" id="pokemonInfo">加载中...</p>
+      <div class="grid pokemon-grid" id="pokemonGrid"></div>
+    </section>
+
+    <section class="panel" id="panel-fruits" data-panel="fruits">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <input type="search" id="fruitSearch" class="search-input" placeholder="搜索果实名称" autocomplete="off">
+        </div>
+      </div>
+      <p class="result-info" id="fruitsInfo">加载中...</p>
+      <div class="grid fruit-grid" id="fruitsGrid"></div>
+    </section>
+
+    <section class="panel" id="panel-merchant" data-panel="merchant">
+      <div id="merchantContent" class="merchant"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>数据自动更新，来源：<a href="https://wiki.biligame.com/rocom/" target="_blank" rel="noopener">biligame wiki</a>、<a href="https://rocokingdomworld.org/" target="_blank" rel="noopener">rocokingdomworld.org</a></p>
+      <p>本项目仅作数据整理展示，与官方无关。</p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
