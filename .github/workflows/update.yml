@@ -50,7 +50,7 @@ jobs:
             fi
 
             # 2. 添加文件到暂存区，以便检查差异
-            git add fruits.json pokemon.json live.json raw.json
+            git add fruits.json eggs.json pokemon.json live.json raw.json
 
             # 3. 脚本成功且 live.json / raw.json 有变化时才结束重试
             # git diff --cached --quiet 在没有差异时返回 0，有差异时返回 1

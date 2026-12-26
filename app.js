@@ -10,11 +10,14 @@
 
   var state = {
     pokemon: [],
+    eggs: [],
     fruits: [],
     raw: null,
     rank: 'all',
     shinyOnly: false,
     pokemonQuery: '',
+    eggShinyOnly: false,
+    eggQuery: '',
     fruitQuery: ''
   };
 
@@ -55,6 +58,20 @@
     return map.year + '-' + map.month + '-' + map.day + ' ' + map.hour + ':' + map.minute;
   }
 
+  function formatEggSize(size) {
+    if (!size || size.min == null || size.max == null) return '';
+    return size.min + '~' + size.max + (size.unit || 'g');
+  }
+
+  function formatEggSizeDetail(size) {
+    if (!size) return '';
+    var unit = size.unit || 'g';
+    var parts = [];
+    if (size.mini_max != null) parts.push('迷你 ≤' + size.mini_max + unit);
+    if (size.huge_min != null) parts.push('巨大 ≥' + size.huge_min + unit);
+    return parts.join(' / ');
+  }
+
   function imageMarkup(url, placeholderText, className) {
     if (!url) {
       return '<div class="img-placeholder"><span>' + escapeHtml(placeholderText || '暂无图片') + '</span></div>';
@@ -88,7 +105,7 @@
       if (state.rank !== 'all' && String(item.rank) !== state.rank) return false;
       if (state.shinyOnly && !item.is_shiny) return false;
       if (!query) return true;
-      return [item.name, item.id, item.image_id, item.handbook_id].some(function (field) {
+      return [item.name, item.id, item.image_id, item.handbook_id, item.class, (item.egg_groups || []).join(' ')].concat(item.types || []).some(function (field) {
         return String(field == null ? '' : field).toLowerCase().indexOf(query) !== -1;
       });
     });
@@ -112,8 +129,17 @@
     grid.innerHTML = list.map(function (item) {
       var rank = Number(item.rank) || 0;
       var rankClass = rank >= 1 && rank <= 4 ? 'rank-' + rank : '';
+      var typePills = (Array.isArray(item.types) ? item.types : []).map(function (type) {
+        return '<span class="pill type-pill">' + escapeHtml(type) + '</span>';
+      }).join('');
+      var subtitle = item.class || item.form || '';
+      var eggGroups = Array.isArray(item.egg_groups) && item.egg_groups.length
+        ? item.egg_groups.join(' / ')
+        : '';
+      var eggSizeText = formatEggSize(item.egg_size);
+      var eggSizeDetail = formatEggSizeDetail(item.egg_size);
       return (
-        '<article class="card pokemon-card">' +
+        '<article class="card pokemon-card" title="' + escapeHtml(item.description || item.name) + '">' +
           '<div class="card-media">' +
             imageMarkup(item.image_url, item.name, '') +
             '<span class="id-tag">NO.' + escapeHtml(item.id) + '</span>' +
@@ -121,9 +147,13 @@
           '</div>' +
           '<div class="card-body">' +
             '<h3 class="card-title" title="' + escapeHtml(item.name) + '">' + escapeHtml(item.name) + '</h3>' +
+            (subtitle ? '<p class="card-subtitle">' + escapeHtml(subtitle) + '</p>' : '') +
             '<div class="card-meta">' +
               (rank ? '<span class="pill ' + rankClass + '">' + rank + ' 阶</span>' : '') +
+              typePills +
             '</div>' +
+            (eggGroups ? '<p class="card-extra">蛋组：' + escapeHtml(eggGroups) + '</p>' : '') +
+            (eggSizeText ? '<p class="card-extra" title="' + escapeHtml(eggSizeDetail) + '">蛋重：' + escapeHtml(eggSizeText) + '</p>' : '') +
           '</div>' +
         '</article>'
       );
@@ -139,7 +169,10 @@
 
     var query = state.fruitQuery.trim().toLowerCase();
     var list = state.fruits.filter(function (item) {
-      return !query || String(item.name || '').toLowerCase().indexOf(query) !== -1;
+      if (!query) return true;
+      return [item.name, item.pet_name, item.pet_title, item.description].concat(item.sources || []).some(function (field) {
+        return String(field == null ? '' : field).toLowerCase().indexOf(query) !== -1;
+      });
     });
 
     info.textContent = state.fruits.length
@@ -152,13 +185,93 @@
     }
 
     grid.innerHTML = list.map(function (item) {
+      var sources = Array.isArray(item.sources) ? item.sources : [];
+      var petLabel = item.pet_title || item.pet_name || '';
       return (
         '<article class="card fruit-card">' +
           '<div class="card-media fruit-media">' +
             imageMarkup(item.image_url, '暂无图片', '') +
+            (item.wisdom_tree ? '<span class="wisdom-tag">智慧树</span>' : '') +
           '</div>' +
           '<div class="card-body">' +
             '<h3 class="card-title" title="' + escapeHtml(item.name) + '">' + escapeHtml(item.name) + '</h3>' +
+            (petLabel ? '<p class="card-subtitle">' + escapeHtml(petLabel) + '</p>' : '') +
+            (item.description ? '<p class="fruit-desc" title="' + escapeHtml(item.description) + '">' + escapeHtml(item.description) + '</p>' : '') +
+            (sources.length ? '<p class="fruit-source">来源：' + escapeHtml(sources.join('；')) + '</p>' : '') +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+
+    bindImageFallbacks(grid);
+  }
+
+  function renderEggs() {
+    var grid = $('#eggsGrid');
+    var info = $('#eggsInfo');
+    if (!grid) return;
+
+    var query = state.eggQuery.trim().toLowerCase();
+    var list = state.eggs.filter(function (item) {
+      if (state.eggShinyOnly && !item.is_shiny) return false;
+      if (!query) return true;
+      return [item.name, item.pet_name, item.pet_title, item.description, item.fixed_nature, item.fixed_talent, (item.egg_groups || []).join(' ')]
+        .concat(item.sources || [])
+        .some(function (field) {
+          return String(field == null ? '' : field).toLowerCase().indexOf(query) !== -1;
+        });
+    });
+
+    info.textContent = state.eggs.length
+      ? '共 ' + state.eggs.length + ' 个精灵蛋，当前显示 ' + list.length + ' 个'
+      : '暂无精灵蛋数据';
+
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty-state">没有找到符合条件的精灵蛋</div>';
+      return;
+    }
+
+    grid.innerHTML = list.map(function (item) {
+      var tags = [];
+      if (item.fixed_nature) {
+        var natureText = '固定性格 ' + item.fixed_nature;
+        var natureDetail = [];
+        if (item.fixed_nature_positive) natureDetail.push('+' + item.fixed_nature_positive);
+        if (item.fixed_nature_negative) natureDetail.push('-' + item.fixed_nature_negative);
+        if (natureDetail.length) natureText += '（' + natureDetail.join(' ') + '）';
+        tags.push('<span class="tag tag-nature">' + escapeHtml(natureText) + '</span>');
+      }
+      if (item.fixed_talent) {
+        tags.push('<span class="tag tag-talent" title="' + escapeHtml(item.fixed_talent_description || '') + '">固定特长 ' + escapeHtml(item.fixed_talent) + '</span>');
+      }
+      (Array.isArray(item.fixed_aptitudes) ? item.fixed_aptitudes : []).forEach(function (apt) {
+        var label = String(apt.stat || '') + (apt.value ? '+' + apt.value : '');
+        if (label) tags.push('<span class="tag">' + escapeHtml(label) + '</span>');
+      });
+      if (item.dungeon) tags.push('<span class="tag">副本 ' + escapeHtml(item.dungeon) + '</span>');
+      (Array.isArray(item.egg_groups) ? item.egg_groups : []).forEach(function (group) {
+        tags.push('<span class="tag tag-egg-group">蛋组 ' + escapeHtml(group) + '</span>');
+      });
+      var eggSizeText = formatEggSize(item.egg_size);
+      if (eggSizeText) {
+        tags.push('<span class="tag tag-egg-size" title="' + escapeHtml(formatEggSizeDetail(item.egg_size)) + '">蛋重 ' + escapeHtml(eggSizeText) + '</span>');
+      }
+      var sources = Array.isArray(item.sources) ? item.sources : [];
+      var petLabel = item.pet_title || item.pet_name || '';
+      return (
+        '<article class="card egg-card">' +
+          '<div class="card-media egg-media">' +
+            imageMarkup(item.image_url, String(item.name || '?').slice(0, 1), '') +
+          '</div>' +
+          '<div class="card-body">' +
+            '<div class="item-head">' +
+              '<h4>' + escapeHtml(item.name) + '</h4>' +
+              (item.is_shiny ? '<span class="shiny-tag inline">异色</span>' : '') +
+            '</div>' +
+            (petLabel ? '<p class="item-cat">' + escapeHtml(petLabel) + '</p>' : '') +
+            (item.description ? '<p class="item-desc">' + escapeHtml(item.description) + '</p>' : '') +
+            (tags.length ? '<div class="tag-row">' + tags.join('') + '</div>' : '') +
+            (sources.length ? '<p class="fruit-source">来源：' + escapeHtml(sources.join('；')) + '</p>' : '') +
           '</div>' +
         '</article>'
       );
@@ -316,7 +429,7 @@
   }
 
   function setTab(tab) {
-    if (['pokemon', 'fruits', 'merchant'].indexOf(tab) === -1) tab = 'pokemon';
+    if (['pokemon', 'eggs', 'fruits', 'merchant'].indexOf(tab) === -1) tab = 'pokemon';
 
     $$('.tab').forEach(function (button) {
       button.classList.toggle('active', button.getAttribute('data-tab') === tab);
@@ -356,6 +469,16 @@
       renderPokemon();
     });
 
+    $('#eggSearch').addEventListener('input', function (event) {
+      state.eggQuery = event.target.value;
+      renderEggs();
+    });
+
+    $('#eggShinyOnly').addEventListener('change', function (event) {
+      state.eggShinyOnly = event.target.checked;
+      renderEggs();
+    });
+
     $('#fruitSearch').addEventListener('input', function (event) {
       state.fruitQuery = event.target.value;
       renderFruits();
@@ -374,6 +497,7 @@
 
     Promise.all([
       loadJson('./pokemon.json').then(function (data) { state.pokemon = data; }, function (error) { return error; }),
+      loadJson('./eggs.json').then(function (data) { state.eggs = data; }, function (error) { return error; }),
       loadJson('./fruits.json').then(function (data) { state.fruits = data; }, function (error) { return error; }),
       loadJson('./raw.json').then(function (data) { state.raw = data; }, function (error) { return error; })
     ]).then(function (results) {
@@ -396,6 +520,13 @@
         $('#pokemonCount').textContent = '-';
       }
 
+      if (Array.isArray(state.eggs)) {
+        $('#eggsCount').textContent = state.eggs.length;
+      } else {
+        state.eggs = [];
+        $('#eggsCount').textContent = '-';
+      }
+
       if (Array.isArray(state.fruits)) {
         $('#fruitsCount').textContent = state.fruits.length;
       } else {
@@ -415,6 +546,7 @@
       }
 
       renderPokemon();
+      renderEggs();
       renderFruits();
       renderMerchant();
       setTab((window.location.hash || '').replace('#', '') || 'pokemon');

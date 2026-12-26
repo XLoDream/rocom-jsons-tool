@@ -4,19 +4,29 @@
 
 ## 功能
 
-- **果实数据抓取** - 从 wiki 抓取精灵果实图鉴数据
-- **精灵数据抓取** - 从 wiki 抓取精灵图鉴数据（包含编号、名称、阶数、图片）
+- **精灵列表** - 以 wiki 的 Module:PetData/Core 为基础，整合参考项目 [buaabuaazk/roco](https://github.com/buaabuaazk/roco) 的精灵资料，补充属性、蛋组（含蛋组 ID 与名称）、蛋大小（`egg_size`：最小/迷你上限/巨大下限/最大重量）、分类、描述、身高体重、种族值、形态、是否有蛋/果实等字段
+- **精灵蛋列表** - 从参考项目提取全部精灵蛋（含异色蛋、固定性格、固定特长、资质加成、来源、副本，以及对应精灵的蛋组与蛋大小）并解析蛋图标
+- **精灵果实列表** - 以参考项目精灵果实数据为主（含描述、获取来源、智慧树标记、图标），补充 wiki 果实图鉴中参考项目尚未收录的条目
 - **商人数据抓取** - 从 API 下载远行商人活动数据，生成 `live.json` 和 `raw.json`
-- **前端页面** - 静态数据查询页面，支持精灵搜索、阶数筛选、异色筛选、果实浏览与远行商人信息查看
+- **前端页面** - 静态数据查询页面，支持精灵搜索、阶数筛选、异色筛选、精灵蛋浏览、果实浏览与远行商人信息查看
 
 ## 输出文件
 
 | 文件 | 说明 |
 |------|------|
-| `fruits.json` | 精灵果实数据 |
-| `pokemon.json` | 精灵图鉴数据 |
+| `pokemon.json` | 精灵列表（编号、名称、阶数、属性、描述、种族值等） |
+| `eggs.json` | 精灵蛋列表（含对应精灵、描述、固定性格/特长、来源等） |
+| `fruits.json` | 精灵果实列表（含对应精灵、描述、获取来源、智慧树标记等） |
 | `live.json` | 商人活动原始数据 |
 | `raw.json` | 商人活动处理后数据（含时间戳和当前物品） |
+
+## 数据来源与整合方式
+
+`api.py` 每次运行时会通过 Python 下载 `buaabuaazk/roco` 的最新 `main` 分支压缩包，读取其中的 `data/bwiki/converted/pets/*.json`、词典与图标映射：
+
+- 精灵数据以 `wiki_id`（如 `pet_000001`）与 wiki 精灵模块合并，wiki 缺少的精灵由参考项目补齐
+- 精灵蛋 / 精灵果实图标通过 `wiki.biligame.com/nrc` 的 MediaWiki 接口批量解析为图片直链，解析失败时复用已有 JSON 中的图标地址
+- GitHub Actions 定时工作流每次运行时都会重新拉取参考项目并更新上述 JSON，实现定期自动同步
 
 ## raw.json 数据结构
 
@@ -73,6 +83,8 @@ pip install -r requirements.txt
 python api.py
 ```
 
+如需在本地访问 GitHub 参考项目，请确保网络可访问 `codeload.github.com`（或自行配置代理）。
+
 ### 预览前端页面
 
 ```bash
@@ -106,8 +118,9 @@ rocom-jsons-tool/
 ├── styles.css          # 前端样式
 ├── app.js              # 前端逻辑
 ├── requirements.txt    # Python 依赖
-├── fruits.json         # 果实数据
-├── pokemon.json        # 精灵数据
+├── pokemon.json        # 精灵列表
+├── eggs.json           # 精灵蛋列表
+├── fruits.json         # 精灵果实列表
 ├── live.json           # 商人原始数据
 ├── raw.json            # 商人处理后数据
 └── .github/

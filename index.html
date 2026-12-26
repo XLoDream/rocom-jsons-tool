@@ -19,6 +19,7 @@
       </div>
       <nav class="tabs" id="tabs" aria-label="数据分类">
         <button type="button" class="tab active" data-tab="pokemon">精灵图鉴 <span class="badge" id="pokemonCount">-</span></button>
+        <button type="button" class="tab" data-tab="eggs">精灵蛋 <span class="badge" id="eggsCount">-</span></button>
         <button type="button" class="tab" data-tab="fruits">精灵果实 <span class="badge" id="fruitsCount">-</span></button>
         <button type="button" class="tab" data-tab="merchant">远行商人 <span class="badge" id="merchantBadge">-</span></button>
       </nav>
@@ -50,6 +51,23 @@
       </div>
       <p class="result-info" id="pokemonInfo">加载中...</p>
       <div class="grid pokemon-grid" id="pokemonGrid"></div>
+    </section>
+
+    <section class="panel" id="panel-eggs" data-panel="eggs">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <input type="search" id="eggSearch" class="search-input" placeholder="搜索蛋名称、精灵名称或描述" autocomplete="off">
+        </div>
+        <div class="filter-row">
+          <label class="toggle">
+            <input type="checkbox" id="eggShinyOnly">
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span>仅看异色蛋</span>
+          </label>
+        </div>
+      </div>
+      <p class="result-info" id="eggsInfo">加载中...</p>
+      <div class="grid egg-grid" id="eggsGrid"></div>
     </section>
 
     <section class="panel" id="panel-fruits" data-panel="fruits">
