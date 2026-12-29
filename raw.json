@@ -1,18 +1,52 @@
 {
   "sourceUrl": "https://www.onebiji.com/hykb_tools/comm/lkwgmerchant/preview.php?id=1&immgj=0",
-  "fetchedAt": "2026-12-28T18:50:59.998Z",
+  "fetchedAt": "2026-12-29T02:51:00.522Z",
   "timezone": "Asia/Shanghai",
-  "status": "closed",
-  "round": null,
-  "startedAtBeijing": null,
-  "nextRefreshBeijing": "2026-12-29 08:00:00",
-  "nextActiveBeijing": "2026-12-29 08:00:00",
-  "durationHours": 0,
+  "status": "open",
+  "round": 1,
+  "startedAtBeijing": "2026-12-29 08:00:00",
+  "nextRefreshBeijing": "2026-12-29 12:00:00",
+  "nextActiveBeijing": "2026-12-29 12:00:00",
+  "durationHours": 4,
   "merchantPosition": "",
   "stale": false,
-  "expectedRound": 0,
+  "expectedRound": 1,
   "lastFetchError": "",
   "live": true,
-  "current_items": [],
-  "items": []
+  "current_items": [
+    {
+      "name": "魔力果",
+      "price": "6000",
+      "priceRaw": "6000",
+      "limit": "20",
+      "image": "https://patchwiki.biligame.com/images/rocom/thumb/c/c6/5qe6rcdtfxe1gsrvgj3lrn033athx9p.png/100px-100668.png",
+      "category": "精灵喂养材料",
+      "description": "不太常见的果实，精灵食用后获得能力提升。 “精灵食物营养科的研究总是不见进展，这么多年了精灵还在吃果子。”",
+      "rounds": [
+        1
+      ],
+      "start_time": 1798502700000,
+      "end_time": 1798516500000,
+      "start_time_str": "2026-12-29 08:05:00",
+      "end_time_str": "2026-12-29 11:55:00"
+    }
+  ],
+  "items": [
+    {
+      "name": "魔力果",
+      "price": "6000",
+      "priceRaw": "6000",
+      "limit": "20",
+      "image": "https://patchwiki.biligame.com/images/rocom/thumb/c/c6/5qe6rcdtfxe1gsrvgj3lrn033athx9p.png/100px-100668.png",
+      "category": "精灵喂养材料",
+      "description": "不太常见的果实，精灵食用后获得能力提升。 “精灵食物营养科的研究总是不见进展，这么多年了精灵还在吃果子。”",
+      "rounds": [
+        1
+      ],
+      "start_time": 1798502700000,
+      "end_time": 1798516500000,
+      "start_time_str": "2026-12-29 08:05:00",
+      "end_time_str": "2026-12-29 11:55:00"
+    }
+  ]
 }
