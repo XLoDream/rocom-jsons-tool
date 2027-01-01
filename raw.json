@@ -1,18 +1,90 @@
 {
   "sourceUrl": "https://www.onebiji.com/hykb_tools/comm/lkwgmerchant/preview.php?id=1&immgj=0",
-  "fetchedAt": "2026-12-31T16:20:59.931Z",
+  "fetchedAt": "2027-01-01T01:21:00.140Z",
   "timezone": "Asia/Shanghai",
-  "status": "closed",
-  "round": null,
-  "startedAtBeijing": null,
-  "nextRefreshBeijing": "2027-01-01 08:00:00",
-  "nextActiveBeijing": "2027-01-01 08:00:00",
-  "durationHours": 0,
+  "status": "open",
+  "round": 1,
+  "startedAtBeijing": "2027-01-01 08:00:00",
+  "nextRefreshBeijing": "2027-01-01 12:00:00",
+  "nextActiveBeijing": "2027-01-01 12:00:00",
+  "durationHours": 4,
   "merchantPosition": "",
   "stale": false,
-  "expectedRound": 0,
+  "expectedRound": 1,
   "lastFetchError": "",
   "live": true,
-  "current_items": [],
-  "items": []
+  "current_items": [
+    {
+      "name": "炫彩蛋",
+      "price": "1600000",
+      "priceRaw": "160w",
+      "limit": "1",
+      "image": "https://img.71acg.net/whd~hykb/comm/hd_admin_upload_2982_d3f07a7c316e2b71dc3e5fc1871bd6da.png",
+      "category": "精灵蛋",
+      "description": "蕴含着难以捉摸的魔力，必定孵化出“炫彩”外观、“了不起”天分的精灵。",
+      "rounds": [
+        1
+      ],
+      "start_time": 1798761900000,
+      "end_time": 1798775700000,
+      "start_time_str": "2027-01-01 08:05:00",
+      "end_time_str": "2027-01-01 11:55:00"
+    },
+    {
+      "name": "调温球",
+      "price": "3000",
+      "priceRaw": "3000",
+      "limit": "200",
+      "image": "https://patchwiki.biligame.com/images/rocom/thumb/0/0d/2fx8i8qxb62s1sj8dn08h9vhsnsim1t.png/100px-Img_tiaowenqiu.png",
+      "category": "特制咕噜球",
+      "description": "更适合用来捕捉火系、冰系精灵。 受热不均的球。",
+      "rounds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start_time": 1798761900000,
+      "end_time": 1798775700000,
+      "start_time_str": "2027-01-01 08:05:00",
+      "end_time_str": "2027-01-01 11:55:00"
+    }
+  ],
+  "items": [
+    {
+      "name": "炫彩蛋",
+      "price": "1600000",
+      "priceRaw": "160w",
+      "limit": "1",
+      "image": "https://img.71acg.net/whd~hykb/comm/hd_admin_upload_2982_d3f07a7c316e2b71dc3e5fc1871bd6da.png",
+      "category": "精灵蛋",
+      "description": "蕴含着难以捉摸的魔力，必定孵化出“炫彩”外观、“了不起”天分的精灵。",
+      "rounds": [
+        1
+      ],
+      "start_time": 1798761900000,
+      "end_time": 1798775700000,
+      "start_time_str": "2027-01-01 08:05:00",
+      "end_time_str": "2027-01-01 11:55:00"
+    },
+    {
+      "name": "调温球",
+      "price": "3000",
+      "priceRaw": "3000",
+      "limit": "200",
+      "image": "https://patchwiki.biligame.com/images/rocom/thumb/0/0d/2fx8i8qxb62s1sj8dn08h9vhsnsim1t.png/100px-Img_tiaowenqiu.png",
+      "category": "特制咕噜球",
+      "description": "更适合用来捕捉火系、冰系精灵。 受热不均的球。",
+      "rounds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start_time": 1798761900000,
+      "end_time": 1798775700000,
+      "start_time_str": "2027-01-01 08:05:00",
+      "end_time_str": "2027-01-01 11:55:00"
+    }
+  ]
 }
